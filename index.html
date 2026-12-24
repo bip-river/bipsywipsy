@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bipsy Wipsy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bipsy Wipsy is a small game studio. Our first game, Wren’s Winter, is coming to the App Store.">
+<meta name="theme-color" content="#8fb0d6">
+<link rel="icon" type="image/png" sizes="48x48" href="pictures/icon-48.png">
+<link rel="apple-touch-icon" href="pictures/icon-180.png">
+<link rel="canonical" href="https://bipsywipsy.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bipsy Wipsy">
+<meta property="og:description" content="Small, beautiful games for your phone. Wren’s Winter is coming to the App Store.">
+<meta property="og:url" content="https://bipsywipsy.com/">
+<meta property="og:image" content="https://bipsywipsy.com/pictures/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Jost;src:url(fonts/jost-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Jost;src:url(fonts/jost-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Jost;src:url(fonts/jost-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--snow:#f8f7fb;--ink:#1f2745;--soft:#4b5478;--plum:#472247;--gold:#f0b64c;--rose:#f6ddd8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--snow);color:var(--ink);font:400 18px/1.55 Jost,Futura,"Century Gothic",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--plum);outline-offset:4px;border-radius:4px}
+.wrap{max-width:1180px;margin:auto;padding-inline:max(5vw,20px)}
+h2{font-weight:500;font-size:clamp(32px,4.6vw,50px);line-height:1.08;margin:0 0 .5em;text-wrap:balance}
+p{margin:0 0 1em;max-width:62ch;text-wrap:pretty}
+
+header{--h:clamp(660px,100svh,1000px);position:relative;height:var(--h);overflow:hidden;background:linear-gradient(#86aad4 0,#bcc8e4 30%,#ecd3da 52%,#fbdccd 70%)}
+nav{position:relative;z-index:4;display:flex;justify-content:center;gap:clamp(14px,3.4vw,40px);padding:18px 16px;font-weight:500;font-size:17px}
+nav a{text-decoration:none;padding:10px 2px;white-space:nowrap}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.name{position:relative;z-index:4;margin:clamp(10px,3.4vh,40px) 0 0;text-align:center;font:500 clamp(34px,min(7vw,12vh),104px)/1.1 Jost,Futura,sans-serif;letter-spacing:.2em;text-transform:uppercase;padding-inline:12px;padding-left:calc(12px + .2em);color:var(--ink)}
+.tag{position:relative;z-index:4;margin:clamp(12px,2vh,22px) auto 0;text-align:center;font-size:clamp(18px,1.9vw,24px);padding-inline:16px;color:var(--ink)}
+.scene{position:relative;left:50%;width:max(112%,calc((var(--h) - 170px)*2.3));aspect-ratio:2400/1050;margin-top:clamp(0px,1.5vh,14px);transform:translateX(-54.6%)}
+.scene img{position:absolute;left:0;bottom:0;width:100%;display:block}
+header::after{content:"";position:absolute;inset:auto 0 0;height:130px;background:linear-gradient(transparent,var(--snow));z-index:3}
+.scene .front{z-index:2}
+
+.game{padding-block:clamp(36px,6vw,80px) clamp(56px,8vw,110px)}
+.intro{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,5vw,72px);align-items:end}
+.title{margin:0;font-weight:500;text-transform:uppercase;line-height:1;font-size:clamp(40px,7vw,78px);letter-spacing:.17em}
+.title small{display:block;font-size:.46em;letter-spacing:.42em;font-weight:400;margin-top:.2em}
+.title svg{display:block;width:min(100%,5.1em);height:.34em;margin:.2em 0 .1em;overflow:visible}
+.soon{display:inline-block;background:var(--gold);color:var(--ink);font-weight:500;font-size:20px;padding:10px 22px;border-radius:99px;margin:6px 0 0}
+.row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.7vw,24px);max-width:1360px;margin:clamp(32px,5vw,64px) auto 0;padding-inline:max(3vw,20px);list-style:none}
+.row li:nth-child(even){margin-top:clamp(20px,4vw,56px)}
+.row img{width:100%;aspect-ratio:1/2;object-fit:cover;border-radius:clamp(18px,2.1vw,30px);display:block;box-shadow:0 18px 40px -16px #2b356880}
+.row b{display:block;font-weight:500;font-size:20px;margin:16px 0 0}
+.row p{font-size:17px;line-height:1.4;color:var(--soft);margin:2px 0 0}
+
+.step{display:none;gap:12px;justify-content:center;padding-inline:20px}
+.step button{width:48px;height:48px;border-radius:50%;border:2px solid #b9bfd8;background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.step svg{width:20px;height:20px}
+
+.about{background:var(--plum);color:#fdf1ea;padding-block:clamp(56px,8vw,112px);position:relative}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,6vw,88px);align-items:start}
+.about p{font-size:clamp(20px,2vw,25px);line-height:1.45}
+.about p:last-child{margin:0}
+.about h2{color:var(--gold)}
+
+.help{background:var(--rose);padding-block:clamp(56px,8vw,104px)}
+.help .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,6vw,88px)}
+.mail{display:inline-block;font-weight:500;font-size:clamp(21px,2.4vw,29px);text-decoration-color:var(--plum);text-decoration-thickness:2px;text-underline-offset:7px;padding-block:8px}
+dl{margin:0}dt{font-weight:500;font-size:21px}dd{margin:2px 0 24px;color:#3a4167;max-width:56ch}dd:last-child{margin:0}
+.privacy{padding-block:clamp(56px,8vw,104px)}
+.privacy .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,6vw,88px)}
+.privacy time{color:var(--soft)}
+footer{background:var(--ink);color:#dfe4f6;padding-block:34px;font-size:16px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+footer p{margin:0}
+
+@media(max-width:820px){
+ .intro,.about .wrap,.help .wrap,.privacy .wrap{grid-template-columns:minmax(0,1fr)}
+ .row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:40px;scroll-padding-inline:20px}
+ .row li{flex:0 0 min(62vw,270px);scroll-snap-align:start}
+ .row li:nth-child(even){margin-top:0}
+ .step{display:flex}
+}
+@media(max-width:560px){nav{gap:16px;font-size:16px;padding-inline:8px}.name{font-size:13.6vw;margin-top:clamp(10px,4.5vh,44px)}.name span{display:block}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+</style>
+</head>
+<body>
+<header id="top">
+ <nav aria-label="Main"><a href="#game">Our game</a><a href="#about">About</a><a href="#support">Support</a><a href="#privacy">Privacy</a></nav>
+ <h1 class="name" aria-label="Bipsy Wipsy"><span>Bipsy</span> <span>Wipsy</span></h1>
+ <p class="tag">Small, beautiful games for your phone</p>
+ <div class="scene" aria-hidden="true">
+  <img src="pictures/ribbon-behind.svg" alt=""><img src="pictures/mountain.webp" alt=""><img class="front" src="pictures/ribbon-front.svg" alt="">
+ </div>
+</header>
+<main>
+<section class="game" id="game">
+ <div class="wrap intro">
+  <h2 class="title">Wren’s<svg viewBox="0 0 400 26" fill="none" stroke="#8d97b5" stroke-width="2.6" aria-hidden="true"><path d="M2 10C70 30 120 22 200 8s130-12 198 8M2 18c68 20 118 12 198-2s130-12 198 8"/></svg><small>Winter</small></h2>
+  <div><p>Ski down a painted mountain with one thumb. Slip through the gates, leap onto a golden eagle, run with a herd of elk at sunrise, and glide into the harbor by lantern light.</p>
+  <p>There are more than 30 courses, from wide open snow to a glacier in a storm. You can play them all without a signal.</p>
+  <p class="soon">Coming to the App Store</p></div>
+ </div>
+ <ul class="row" tabindex="0" aria-label="Pictures from the game">
+  <li><img src="pictures/larches.webp" alt="Wren skis behind a huge golden eagle as it lifts over a blue creek between golden larch trees"><b>Golden Larches</b><p>Leap onto an eagle made of golden needles.</p></li>
+  <li><img src="pictures/giants.webp" alt="Wren skis past a giant red tree trunk with an arch through its base, long blue shadows on the snow"><b>The Giants</b><p>Swing around trees as wide as houses.</p></li>
+  <li><img src="pictures/powder.webp" alt="Wren flies off a dark cliff hung with icicles above untouched snow"><b>Powder Bowl</b><p>Fly off the lip into deep, soft snow.</p></li>
+  <li><img src="pictures/glacier.webp" alt="Lightning strikes blue ice as Wren skis toward deep cracks in the glacier"><b>The Glacier</b><p>Cross the ice before the bridges give way.</p></li>
+  <li><img src="pictures/harbor.webp" alt="Wren glides along a pier into a snowy harbor lit by lanterns"><b>Down to the Sea</b><p>Follow the river all the way to the harbor.</p></li>
+ </ul>
+ <div class="step"><button type="button" data-d="-1" aria-label="Previous picture"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button><button type="button" data-d="1" aria-label="Next picture"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button></div>
+</section>
+<section class="about" id="about"><div class="wrap">
+ <h2>A small independent game studio</h2>
+ <div><p>Bipsy Wipsy makes games that are easy to pick up, lovely to look at and full of small surprises.</p>
+ <p>We’d rather make a few games with great care than a lot of them quickly. Wren’s Winter is our first.</p></div>
+</div></section>
+<section class="help" id="support"><div class="wrap">
+ <div><h2>Need a hand?</h2><p>Send us a question, an idea or a bug you’ve found. We read everything.</p><a class="mail" href="mailto:hello@bipsywipsy.com">hello@bipsywipsy.com</a></div>
+ <dl>
+  <dt>When can I play Wren’s Winter?</dt><dd>We’re getting it ready for the App Store now. We’ll share the date here first.</dd>
+  <dt>Do I need to be online?</dt><dd>No. Once it’s on your phone, you can play anywhere.</dd>
+  <dt>I found a bug. What should I send?</dt><dd>Tell us which phone you have, which course you were on and what happened. A screenshot helps a lot.</dd>
+ </dl>
+</div></section>
+<section class="privacy" id="privacy"><div class="wrap">
+ <h2>Your privacy</h2>
+ <div><p><b>The game.</b> Wren’s Winter doesn’t collect anything about you. There’s no account and no tracking. Your times and progress stay on your phone.</p>
+ <p><b>This website.</b> We don’t use cookies or track your visits. Like most websites, the company that hosts it may keep basic records, such as IP addresses, for security.</p>
+ <p><b>Email.</b> If you write to us, we use your address only to reply. We never sell or share it.</p>
+ <p><b>Changes.</b> If any of this changes, we’ll update this page and its date before the change takes effect.</p>
+ <p>Questions? Write to <a href="mailto:hello@bipsywipsy.com">hello@bipsywipsy.com</a>. <time datetime="2026-12-24">Updated December 24, 2026.</time></p></div>
+</div></section>
+</main>
+<footer><div class="wrap"><p>© 2026 Bipsy Wipsy</p><p>App Store is a trademark of Apple Inc.</p></div></footer>
+
+<script>
+{
+ const row=document.querySelector('.row'), calm=matchMedia('(prefers-reduced-motion:reduce)');
+ document.querySelectorAll('.step button').forEach(b=>b.addEventListener('click',()=>row.scrollBy({left:b.dataset.d*(row.children[1].offsetLeft-row.children[0].offsetLeft),behavior:calm.matches?'auto':'smooth'})));
+}
+</script>
+
+</body>
+</html>
